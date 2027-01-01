@@ -1,0 +1,524 @@
+/* ============================================================================
+   RideShield — Dedicated All-Screen Media Queries
+   Covers: 4K/Ultra-wide, Desktop, Small Laptop, Tablet Landscape & Portrait,
+   Large Phone, Standard Mobile, Small Phone (320px), Landscape Phone,
+   Touch Devices, Reduced Motion, and A4 Print Layout.
+   ============================================================================ */
+
+/* 1. Ultra-Wide & 4K Displays (≥ 1600px) */
+@media (min-width: 1600px) {
+  :root {
+    --sidebar-w: 280px;
+    --topbar-h: 78px;
+  }
+
+  .workspace {
+    max-width: 1720px;
+    padding: 28px 36px 40px;
+  }
+
+  .kpi-value {
+    font-size: 2.25rem;
+  }
+
+  .grid-policy-split {
+    grid-template-columns: minmax(0, 1.45fr) 430px;
+  }
+}
+
+/* 2. Standard Desktops & Large Laptops (1200px – 1599px) */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .global-search-wrap {
+    width: 260px;
+  }
+}
+
+/* 3. Small Laptops / Compact Desktops (≤ 1199px) */
+@media (max-width: 1199px) {
+  :root {
+    --sidebar-w: 230px;
+  }
+
+  .workspace {
+    padding: 20px;
+  }
+
+  .topbar {
+    padding: 0 20px;
+  }
+
+  .global-search-wrap {
+    width: 210px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-policy-split {
+    grid-template-columns: 1fr;
+  }
+
+  .calc-card {
+    position: static;
+  }
+
+  .login-brand-panel,
+  .login-form-panel {
+    padding: 36px 32px;
+  }
+}
+
+/* 4. Tablets Portrait & Split View (≤ 991px) */
+@media (max-width: 991px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(290px, 84vw);
+    transform: translateX(-105%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: grid;
+    place-items: center;
+  }
+
+  #menuToggleBtn {
+    display: inline-grid;
+  }
+
+  .user-meta {
+    display: none;
+  }
+
+  .user-chip {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .login-shell {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+  }
+
+  .login-brand-panel {
+    padding: 30px 28px;
+    gap: 18px;
+  }
+
+  .login-feature-list,
+  .login-credits {
+    display: none;
+  }
+}
+
+/* 5. Large Phones / Phablets (≤ 767px) */
+@media (max-width: 767px) {
+  :root {
+    --topbar-h: 64px;
+  }
+
+  body {
+    padding-bottom: 68px; /* Space for mobile bottom nav */
+  }
+
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .page-subtitle {
+    display: none;
+  }
+
+  .page-title {
+    font-size: 1.12rem;
+  }
+
+  .global-search-wrap {
+    display: none;
+  }
+
+  #quickNewPolicyBtn span {
+    display: none;
+  }
+
+  #quickNewPolicyBtn {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .workspace {
+    padding: 16px 14px 24px;
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .hero-banner {
+    padding: 18px;
+  }
+
+  .summary-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid .col-span-2 {
+    grid-column: span 1;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .toolbar-group,
+  .search-box {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .seg-tabs {
+    width: 100%;
+  }
+
+  .seg-tab {
+    flex: 1;
+    text-align: center;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .app-footer {
+    padding: 12px 14px;
+    flex-direction: column;
+    text-align: center;
+    gap: 4px;
+  }
+
+  /* Bottom Navigation Bar for thumb-friendly mobile use */
+  .mobile-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: var(--navy-900);
+    color: rgba(255, 255, 255, 0.72);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 22px rgba(9, 26, 43, 0.22);
+  }
+
+  .m-nav-item {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .m-nav-item svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .m-nav-item.active {
+    color: var(--amber-400);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .toast-stack {
+    right: 14px;
+    bottom: 78px;
+    width: calc(100vw - 28px);
+  }
+}
+
+/* 6. Standard Smartphones (≤ 575px) */
+@media (max-width: 575px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .kpi-card {
+    padding: 16px;
+  }
+
+  .kpi-value {
+    font-size: 1.7rem;
+  }
+
+  .addon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .renewal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    flex: 1;
+  }
+
+  .modal-backdrop {
+    padding: 0;
+    align-items: end;
+  }
+
+  .modal-dialog,
+  .modal-dialog.modal-lg {
+    width: 100%;
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-screen {
+    padding: 14px;
+  }
+
+  .login-brand-panel {
+    padding: 24px 20px;
+  }
+
+  .login-form-panel {
+    padding: 26px 20px;
+    gap: 16px;
+  }
+
+  .demo-cred-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .receipt-banner {
+    padding: 14px 16px;
+  }
+
+  .receipt-body {
+    padding: 14px 16px;
+  }
+
+  .claim-stepper::before {
+    left: 12%;
+    right: 12%;
+  }
+
+  .step-circle {
+    width: 28px;
+    height: 28px;
+    font-size: 0.72rem;
+  }
+
+  .step-node small {
+    font-size: 0.66rem;
+  }
+}
+
+/* 7. Small Phones / 320px–400px Screens (≤ 400px) */
+@media (max-width: 400px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  .workspace {
+    padding: 12px 10px 22px;
+  }
+
+  .card {
+    padding: 13px;
+  }
+
+  .brand-name {
+    font-size: 1.1rem;
+  }
+
+  .user-chip {
+    display: none;
+  }
+
+  .filter-pill {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+
+  .m-nav-item {
+    font-size: 0.62rem;
+  }
+
+  .renewal-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 8. Landscape Phones (Short Viewport Height) */
+@media (max-height: 540px) and (orientation: landscape) {
+  .login-screen {
+    padding: 14px;
+  }
+
+  .login-shell {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .login-brand-panel {
+    padding: 20px;
+  }
+
+  .login-form-panel {
+    padding: 20px 24px;
+    gap: 12px;
+  }
+
+  .modal-dialog {
+    max-height: 96vh;
+  }
+}
+
+/* 9. Touch Devices (Larger Comfortable Tap Targets) */
+@media (hover: none) and (pointer: coarse) {
+  .btn {
+    min-height: 42px;
+  }
+
+  .nav-item {
+    min-height: 46px;
+  }
+
+  .kpi-card:hover,
+  .renewal-card:hover,
+  .mini-item:hover {
+    transform: none;
+  }
+}
+
+/* 10. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .login-canvas {
+    display: none;
+  }
+}
+
+/* 11. Print Stylesheet (A4 Clean Receipts & Reports) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f2942 !important;
+    padding: 0 !important;
+  }
+
+  .login-screen,
+  .app-shell,
+  .modal-backdrop,
+  .toast-stack,
+  .mobile-bottom-nav {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .receipt-sheet {
+    border: 1.5px solid #0f2942;
+    box-shadow: none !important;
+  }
+
+  .receipt-banner {
+    background: #0f2942 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .data-table {
+    min-width: 0 !important;
+    font-size: 0.78rem;
+  }
+
+  .data-table thead th {
+    background: #0f2942 !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .receipt-total-row {
+    background: #fffbeb !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
